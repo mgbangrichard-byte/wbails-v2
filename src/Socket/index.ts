@@ -5,6 +5,7 @@ import { makeCommunitiesSocket } from './communities'
 import { makeGraphQLSocket } from './graphql'
 import { makeInteropSocket } from './interop'
 import { makeManagedAccountSocket } from './managed-account'
+import { makePrivacySocket } from './privacy'
 import { makeRegistrationSocket } from './registration'
 import { makeUsernameSocket } from './username'
 
@@ -19,7 +20,8 @@ const makeWASocket = (config: UserFacingSocketConfig) => {
 	const sock = makeAIGroupsSocket(makeCommunitiesSocket(newConfig))
 	const usernameSocket = makeUsernameSocket(sock)
 	const interopSocket = makeInteropSocket(usernameSocket)
-	const registrationSocket = makeRegistrationSocket(interopSocket)
+	const privacySocket = makePrivacySocket(interopSocket)
+	const registrationSocket = makeRegistrationSocket(privacySocket)
 	const managedAccountSocket = makeManagedAccountSocket(registrationSocket)
 	return makeGraphQLSocket(managedAccountSocket, config)
 }
