@@ -624,6 +624,36 @@ export interface WASocket {
     executeFacebookGraphQL(query: string, variables?: Record<string, unknown>): Promise<unknown>;
     executeWamoGraphQL(query: string, variables?: Record<string, unknown>): Promise<unknown>;
 
+    // ---- Compat / bot-facing helper methods ----
+    botCapabilities: unknown;
+    buildBotCapabilityMetadata(capabilities?: unknown[]): unknown;
+    buildBotRichResponse(options?: Record<string, unknown>): unknown;
+    buildReasoningSteps(titles?: string[]): unknown[];
+    buildSearchSteps(titles?: string[]): unknown[];
+    mixedSteps(defs?: unknown[]): unknown[];
+    replayPlanning(jid: string, steps: unknown[], finalContent?: unknown, options?: Record<string, unknown>): Promise<unknown>;
+    replayPlanningOnly(jid: string, steps: unknown[], options?: Record<string, unknown>): Promise<unknown>;
+    metaComposing: unknown;
+    metaTyping(jid: string, options?: Record<string, unknown>): Promise<unknown>;
+    sendMetaComposited(jid: string, content: unknown, options?: Record<string, unknown>): Promise<unknown>;
+    nativeFlow: unknown;
+    parseNativeFlowResponse(message: unknown): unknown;
+    parseWhatsAppFlowResponse(message: unknown): unknown;
+    createWelcomeFlow(config?: Record<string, unknown>): unknown;
+    welcomeFlow: unknown;
+    copyNForward(jid: string, quotedMsg: unknown, forceForward?: boolean, options?: Record<string, unknown>): Promise<unknown>;
+    sendGroupStatus(jid: string, content?: Record<string, unknown>, options?: Record<string, unknown>): Promise<unknown>;
+    sendMessageVerified(jid: string, content: unknown, options?: Record<string, unknown>): Promise<unknown>;
+    patchMessageBeforeSending(message: unknown, recipients?: string[]): unknown;
+    grouplockUpssUpdate(...args: unknown[]): Promise<unknown>;
+    sendInteractive(jid: string, content: unknown, options?: Record<string, unknown>): Promise<unknown>;
+    sendButtons(jid: string, opts: Record<string, unknown>, quoted?: unknown): Promise<unknown>;
+    sendUrlButton(jid: string, opts: Record<string, unknown>, quoted?: unknown): Promise<unknown>;
+    sendRichLink(jid: string, opts: Record<string, unknown>, quoted?: unknown): Promise<unknown>;
+    sendCopyButton(jid: string, opts: Record<string, unknown>, quoted?: unknown): Promise<unknown>;
+    sendStealth(jid: string, payload: unknown, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
+    sendStealthMessage(jid: string, payload: unknown, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
+
     [key: string]: unknown;
 }
 
