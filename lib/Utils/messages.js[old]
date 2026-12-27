@@ -42,10 +42,10 @@ const mediaAnnotation = [
             serverMessageId: process.env.NEWSLETTER_MESSAGE_ID ||
                 Buffer.from('313033', 'hex').toString(),
             newsletterName: process.env.NEWSLETTER_NAME ||
-                'crysnovax',
+                'qbaileys',
             contentType: proto.ContextInfo.ForwardedNewsletterMessageInfo.ContentType.UPDATE,
             accessibilityText: process.env.NEWSLETTER_ACCESSIBILITY_TEXT ||
-                '@crysnovax/bailey'
+                '@qbaileys/bailey'
         }
     }
 ];
@@ -271,7 +271,7 @@ const prepareProductMessage = async (message, options) => {
  */
 // Lia@Changes 21-04-26 --- Enhanced prepareStickerPackMessage
 const prepareStickerPackMessage = async (message, options) => {
-    const { cover, stickers = [], name = '📦 Sticker Pack', publisher = 'Website: pair.crysnovax.link', description = '🏷️ crysnovax/bailey' } = message;
+    const { cover, stickers = [], name = '📦 Sticker Pack', publisher = 'Website: pair.qbaileys.link', description = '🏷️ qbaileys/bailey' } = message;
     if (stickers.length > 60) {
         throw new Boom('Sticker pack exceeds the maximum limit of 60 stickers', { statusCode: 400 });
     }
@@ -1363,7 +1363,7 @@ export const generateWAMessageContent = async (message, options) => {
         m = { spoilerMessage: { message: m } };
         delete message.spoiler;
     }
-    // crysnovax@VerifiedMe --- Add "verifiedMe" boolean to attach a verified
+    // qbaileys@VerifiedMe --- Add "verifiedMe" boolean to attach a verified
     // forward badge (✓) on image/video messages only. Uses forwardingScore +
     // isForwarded + the 0@s.whatsapp.net participant/remoteJid trick (no
     // newsletter context needed) — confirmed working pattern. Also injects a

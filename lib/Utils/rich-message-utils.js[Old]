@@ -3,7 +3,7 @@
  * Adds support for tables and code blocks with richResponseMessage (wrapped inside botForwardedMessage).
  *
  * If you use or copy this code, please credit my name or project.
- * @crysnovax/bailey
+ * @qbaileys/bailey
  */
 import { getRandomValues, randomUUID, randomBytes } from 'crypto';
 import { BOT_RENDERING_CONFIG_METADATA, DONATE_URL, LEXER_REGEX } from '../Defaults/index.js';
@@ -72,7 +72,7 @@ export const toUnified = (submessages) =>
                                 return {
                                     reels_url: reelItem.videoUrl,
                                     thumbnail_url: reelItem.thumbnailUrl,
-                                    creator: reelItem.creator || '@crysnovax/bailey',
+                                    creator: reelItem.creator || '@qbaileys/bailey',
                                     avatar_url: reelItem.profileIconUrl,
                                     reels_title: reelItem.title,
                                     likes_count: reelItem.likesCount || 0,
@@ -123,7 +123,7 @@ export const toUnified = (submessages) =>
                 case RichSubMessageType.TEXT:
                     const shouldAddInlineEntity = index == 0;
                     const inlineEntity = [{
-                        key: 'Crysnovax',
+                        key: 'Qbaileys',
                         metadata: {
                             reference_id: 1,
                             reference_url: DONATE_URL,
@@ -139,7 +139,7 @@ export const toUnified = (submessages) =>
                         }
                     }];
                     const textEntity = shouldAddInlineEntity ?
-                        '{{Crysnovax}}¹{{/Crysnovax}}' :
+                        '{{Qbaileys}}¹{{/Qbaileys}}' :
                         '';
                     return {
                         view_model: {

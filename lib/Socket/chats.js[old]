@@ -228,7 +228,7 @@ export const makeChatsSocket = (config) => {
         else {
             targetJid = undefined;
         }
-        // crysnovax@HD-Profile --- Dual mode:
+        // qbaileys@HD-Profile --- Dual mode:
         //   hd:true  → generateProfilePictureHD (preserves aspect ratio, caps at 1920, manages file size)
         //   standard → generateProfilePicture (720×720 square crop, or custom dimensions)
         const { img } = dimensions?.hd
